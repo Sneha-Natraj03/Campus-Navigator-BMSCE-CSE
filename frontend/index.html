@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Navigator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo">🎓 Campus Navigator</div>
+    <button class="nav active" data-page="dashboard">🏠 Dashboard</button>
+    <button class="nav" data-page="mapPage">🗺️ Campus Map</button>
+    <button class="nav" data-page="searchPage">🔍 Search</button>
+    <button class="nav" data-page="facultyPage">👨‍🏫 Faculty</button>
+    <button class="nav" data-page="adminPage">⚙️ Admin</button>
+  </aside>
+
+  <main class="main">
+    <section id="dashboard" class="page active">
+      <header><div><p class="eyebrow">YOUR COLLEGE, EASIER TO EXPLORE</p><h1>Campus Dashboard</h1></div><span class="pill">Student portal</span></header>
+      <div class="hero">
+        <div><p class="eyebrow light">WELCOME</p><h2>Find your campus destination.</h2><p>Search faculty, classrooms, labs and departments.</p></div>
+        <div class="hero-icon">🧭</div>
+      </div>
+      <div class="search-panel">
+        <h2>Quick Search</h2>
+        <div class="search-line"><input id="dashboardSearch" placeholder="Faculty, subject, classroom, department..."><button id="dashboardSearchBtn">Search</button></div>
+        <div id="dashboardResults" class="results"></div>
+      </div>
+      <h2 class="section-title">Today's classes</h2>
+      <div id="todayClasses" class="results"><p class="muted">Loading today's timetable...</p></div>
+      <h2 class="section-title">Quick access</h2>
+      <div class="quick-grid">
+        <button class="quick-card" data-search="Library"><span>📚</span><b>Library</b><small>Library location</small></button>
+        <button class="quick-card" data-search="CSE"><span>💻</span><b>CSE Department</b><small>Department details</small></button>
+        <button class="quick-card" data-search="Computer Lab"><span>🖥️</span><b>Computer Lab</b><small>Lab location</small></button>
+        <button class="quick-card" data-search="Admin Office"><span>🏢</span><b>Admin Office</b><small>Administration</small></button>
+      </div>
+    </section>
+
+    <section id="mapPage" class="page">
+      <header><div><p class="eyebrow">EXPLORE YOUR COLLEGE</p><h1>Campus Locations</h1></div></header>
+      <p class="muted">Select a location to see its building, floor and room.</p>
+      <div id="locationsGrid" class="location-grid"></div>
+    </section>
+
+    <section id="searchPage" class="page">
+      <header><div><p class="eyebrow">FIND PEOPLE AND PLACES</p><h1>Search Campus</h1></div></header>
+      <div class="search-panel">
+        <h2>What are you looking for?</h2>
+        <div class="search-line"><input id="mainSearch" placeholder="Try faculty name, subject, room number..."><button id="mainSearchBtn">Search</button></div>
+        <div id="mainResults" class="results"></div>
+      </div>
+    </section>
+
+    <section id="facultyPage" class="page">
+      <header><div><p class="eyebrow">FACULTY DIRECTORY</p><h1>Faculty Information</h1></div></header>
+      <p class="muted">Find faculty cabin details, timetable and current scheduled class.</p>
+      <div id="facultyGrid" class="faculty-grid"></div>
+    </section>
+
+    <section id="adminPage" class="page">
+      <header><div><p class="eyebrow">MANAGE CAMPUS DATA</p><h1>Admin Dashboard</h1></div><span class="pill warning">Demo admin — no login enabled</span></header>
+      <div class="admin-grid">
+        <form id="facultyForm" class="form-card">
+          <h2>Add Faculty</h2>
+          <label>Faculty name<input name="name" required placeholder="e.g. Dr. Kumar"></label>
+          <label>Department<input name="department" required placeholder="e.g. Computer Science"></label>
+          <label>Designation<input name="designation" required placeholder="e.g. Assistant Professor"></label>
+          <label>Cabin number<input name="cabinNo" required placeholder="e.g. C-105"></label>
+          <label>Building<input name="building" required placeholder="e.g. CSE Block"></label>
+          <label>Floor number<input name="floor" required placeholder="e.g. 1st Floor"></label>
+          <button type="submit">Save Faculty</button>
+        </form>
+        <form id="timetableForm" class="form-card">
+          <h2>Add Timetable Period</h2>
+          <label>Faculty<select name="facultyId" id="facultySelect" required><option value="">Select faculty</option></select></label>
+          <label>Day<select name="day" required><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></label>
+          <label>Subject<input name="subject" required placeholder="e.g. DBMS"></label>
+          <div class="two-col"><label>Start time<input type="time" name="startTime" required></label><label>End time<input type="time" name="endTime" required></label></div>
+          <label>Classroom number<input name="classroom" required placeholder="e.g. C-301"></label>
+          <label>Classroom building<input name="classroomBuilding" required placeholder="e.g. CSE Block"></label>
+          <label>Classroom floor<input name="classroomFloor" required placeholder="e.g. 3rd Floor"></label>
+          <button type="submit">Save Timetable</button>
+        </form>
+        <form id="locationForm" class="form-card">
+          <h2>Add Campus Location</h2>
+          <label>Location name<input name="name" required placeholder="e.g. Library"></label>
+          <label>Building<input name="building" required></label>
+          <label>Floor<input name="floor" required></label>
+          <label>Room number<input name="room" required></label>
+          <button type="submit">Save Location</button>
+        </form>
+      </div>
+      <p id="adminMessage" class="message" aria-live="polite"></p>
+    </section>
+  </main>
+  <div id="modal" class="modal hidden"><div class="modal-card"><button class="close" id="closeModal">×</button><div id="modalContent"></div></div></div>
+  <script src="script.js"></script>
+</body>
+</html>
