@@ -151,6 +151,16 @@ app.get("/api/timetable/today", (req, res) => {
   res.json({ day: today, classes });
 });
 
+// Public website: disable all data modifications
+app.use("/api", (req, res, next) => {
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    return res.status(403).json({
+      message: "This website is view-only."
+    });
+  }
+  next();
+});
+
 app.listen(PORT, () => {
   console.log(`Campus Navigator server running at http://localhost:${PORT}`);
 });
